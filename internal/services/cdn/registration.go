@@ -14,6 +14,7 @@ import (
 	"github.com/hashicorp/terraform-provider-azurerm/internal/services/cdn/resources/cdn_frontdoor_custom_domain"
 	"github.com/hashicorp/terraform-provider-azurerm/internal/services/cdn/resources/cdn_frontdoor_custom_domain_association"
 	"github.com/hashicorp/terraform-provider-azurerm/internal/services/cdn/resources/cdn_frontdoor_edge_action"
+	"github.com/hashicorp/terraform-provider-azurerm/internal/services/cdn/resources/cdn_frontdoor_edge_action_default_version"
 	"github.com/hashicorp/terraform-provider-azurerm/internal/services/cdn/resources/cdn_frontdoor_edge_action_version"
 	"github.com/hashicorp/terraform-provider-azurerm/internal/services/cdn/resources/cdn_frontdoor_endpoint"
 	"github.com/hashicorp/terraform-provider-azurerm/internal/services/cdn/resources/cdn_frontdoor_firewall_policy"
@@ -80,6 +81,7 @@ func (r Registration) DataSources() []sdk.DataSource {
 func (r Registration) Resources() []sdk.Resource {
 	return []sdk.Resource{
 		cdn_frontdoor_edge_action.Resource{},
+		cdn_frontdoor_edge_action_default_version.Resource{},
 		cdn_frontdoor_edge_action_version.Resource{},
 		cdn_frontdoor_batch_rule_set.Resource{},
 		cdn_frontdoor_rule.Resource{},
