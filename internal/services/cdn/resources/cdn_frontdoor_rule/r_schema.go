@@ -5,6 +5,7 @@ package cdn_frontdoor_rule
 
 import (
 	"github.com/hashicorp/go-azure-sdk/resource-manager/cdn/2026-10-01/afdorigingroups"
+	"github.com/hashicorp/go-azure-sdk/resource-manager/cdn/2026-10-01/edgeactions"
 	"github.com/hashicorp/go-azure-sdk/resource-manager/cdn/2026-10-01/rules"
 	"github.com/hashicorp/terraform-provider-azurerm/internal/services/cdn/helpers"
 	"github.com/hashicorp/terraform-provider-azurerm/internal/tf/pluginsdk"
@@ -123,6 +124,33 @@ func (c Resource) Arguments() map[string]*pluginsdk.Schema {
 									Type:     pluginsdk.TypeBool,
 									Optional: true,
 									Default:  false,
+								},
+							},
+						},
+					},
+
+					"edge_action": {
+						Type:     pluginsdk.TypeList,
+						Optional: true,
+						MaxItems: 1,
+						Elem: &pluginsdk.Resource{
+							Schema: map[string]*pluginsdk.Schema{
+								"cdn_frontdoor_edge_action_id": {
+									Description:  "The ID of the Front Door Edge Action to invoke.",
+									Type:         pluginsdk.TypeString,
+									Required:     true,
+									ValidateFunc: edgeactions.ValidateEdgeActionID,
+								},
+
+								// `OriginRequest` is also defined in the API specification, but the service only supports these two
+								"invocation_point": {
+									Description: "The point in the request flow at which to invoke the Edge Action.",
+									Type:        pluginsdk.TypeString,
+									Required:    true,
+									ValidateFunc: validation.StringInSlice([]string{
+										string(rules.InvocationPointClientRequest),
+										string(rules.InvocationPointClientResponse),
+									}, false),
 								},
 							},
 						},
